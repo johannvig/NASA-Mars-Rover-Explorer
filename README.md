@@ -3,9 +3,13 @@
 Application Android permettant d’explorer les photographies brutes de Mars publiées par la NASA. Choisissez une mission et un jour, parcourez les résultats, puis ouvrez une photo pour consulter ses informations.
 
 
-<img width="366" height="752" alt="Capture d&#39;écran 2026-11-26 161934" src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" />
-<img width="342" height="737" alt="Capture d&#39;écran 2026-11-27 102336" src="https://github.com/user-attachments/assets/c0a279ab-866f-4b6e-ad3b-5a81a7458296" />
-<img width="347" height="738" alt="Capture d&#39;écran 2026-11-27 102361" src="https://github.com/user-attachments/assets/b172ca7b-2603-4ecc-9b41-95a098b59ab3" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" alt="Écran 1" width="260" height="540" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/c0a279ab-866f-4b6e-ad3b-5a81a7458296" alt="Écran 2" width="260" height="540" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/b172ca7b-2603-4ecc-9b41-95a098b59ab3" alt="Écran 3" width="260" height="540" />
+</p>
 
 
 ## Fonctionnalités
