@@ -1,119 +1,50 @@
 # Mars Explorer
 
-Application Android permettant d’explorer les photographies brutes de Mars publiées par la NASA. Choisissez une mission et un jour, parcourez les résultats, puis ouvrez une photo pour consulter ses informations.
+Android application for exploring raw Mars photographs published by NASA. Choose a mission and a day, browse the results, and open a photo to inspect its metadata.
 
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" alt="Écran 1" width="260" height="540" />
+  <img src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" alt="Screen 1" width="260" height="540" />
   &nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/c0a279ab-866f-4b6e-ad3b-5a81a7458296" alt="Écran 2" width="260" height="540" />
+  <img src="https://github.com/user-attachments/assets/c0a279ab-866f-4b6e-ad3b-5a81a7458296" alt="Screen 2" width="260" height="540" />
   &nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/b172ca7b-2603-4ecc-9b41-95a098b59ab3" alt="Écran 3" width="260" height="540" />
+  <img src="https://github.com/user-attachments/assets/b172ca7b-2603-4ecc-9b41-95a098b59ab3" alt="Screen 3" width="260" height="540" />
 </p>
 
 
-## Fonctionnalités
+## Features
 
-- Recherche par mission : **Curiosity** ou **InSight**.
-- Recherche par sol martien ou par date terrestre au format `AAAA-MM-JJ`.
-- Validation du sol : de **0 à 5058** pour Curiosity et de **0 à 1436** pour InSight, bornes incluses.
-- Galerie paginée de 25 photos, avec boutons **Précédent** et **Suivant**.
-- Filtre par caméra sur la page affichée.
-- Fiche détaillée avec photo, zoom, informations de prise de vue, description, crédit et lien vers l’image originale.
-- Gestion du chargement, des résultats vides et des erreurs, avec nouvelle tentative.
+- Search by mission: **Curiosity** or **InSight**.
+- Search by Martian sol or Earth date in `YYYY-MM-DD` format.
+- Sol range validation: **0 to 5058** for Curiosity and **0 to 1436** for InSight, inclusive.
+- Paginated gallery of 25 photos per page, with **Previous** and **Next** controls.
+- Camera filter scoped to the currently displayed page.
+- Detailed photo view featuring zoom, capture metadata, description, image credit, and a direct link to the original file.
+- Loading, empty result, and error state handling with retry support.
 
-InSight est un atterrisseur martien. Les limites de sol ci-dessus sont les valeurs configurées dans l’application.
+InSight is a Mars lander. The sol limits listed above correspond to the bounds configured in the application.
 
-## Technologies
+## Tech Stack
 
-- Kotlin et Jetpack Compose avec Material 3
-- Architecture MVVM, ViewModel, Coroutines, Flow et StateFlow
+- Kotlin and Jetpack Compose with Material 3
+- MVVM architecture, ViewModel, Coroutines, Flow, and StateFlow
 - Navigation Compose
-- Retrofit et Gson pour les appels et le décodage JSON
-- Coil pour le chargement des images
-- JUnit pour les tests unitaires
+- Retrofit and Gson for network requests and JSON parsing
+- Coil for image loading
+- JUnit for unit testing
 
-## Installation et lancement
+## Setup & Installation
 
-### Prérequis
+### Prerequisites
 
-- Android Studio avec le SDK Android **API 37**
+- Android Studio with Android SDK **API 37**
 - JDK **17**
-- Un appareil ou émulateur Android **API 29 ou supérieur**
-- Une connexion Internet pour charger les photos
+- An Android device or emulator running **API 29 or higher**
+- An active Internet connection to load photographs
 
-### Démarrage
+### Getting Started
 
-1. Clonez le dépôt :
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/johannvig/NASA-Mars-Rover-Explorer.git
-   ```
-
-2. Ouvrez le dossier du projet dans Android Studio et laissez Gradle se synchroniser.
-3. Sélectionnez un appareil ou démarrez un émulateur.
-4. Lancez la configuration **app**.
-
-L’application utilise l’API publique des images brutes de la NASA : **aucune clé API n’est nécessaire**.
-
-## Utilisation
-
-1. Sélectionnez Curiosity ou InSight.
-2. Choisissez un sol martien ou une date terrestre, puis lancez la recherche.
-3. Parcourez la galerie avec les boutons de pagination. Le filtre caméra s’applique uniquement à la page courante et se réinitialise au changement de page.
-4. Touchez une photo pour voir sa fiche, zoomer ou ouvrir l’image originale.
-
-## API NASA
-
-Base : [https://mars.nasa.gov/api/](https://mars.nasa.gov/api/)
-
-Exemple de liste pour Curiosity au sol 1000 :
-
-```text
-GET https://mars.nasa.gov/api/v1/raw_image_items/?condition_1=msl:mission&condition_2=1000:sol:in&page=0&per_page=25&order=id%20asc
-```
-
-Exemple de détail :
-
-```text
-GET https://mars.nasa.gov/api/v1/raw_image_items/?condition_1=259238:id
-```
-
-Les missions utilisent les codes `msl` pour Curiosity et `insight` pour InSight. Pour une date terrestre, la recherche utilise les champs `date_taken:gte` et `date_taken:lt` avec une borne de fin exclusive au lendemain, en UTC. La pagination de l’API commence à zéro et le champ `more` indique si une page suivante est disponible.
-
-## Architecture
-
-Le code de Mars Explorer se trouve dans `app/src/main/java/com/example/movierecap/nasa/` :
-
-```text
-nasa/
-├── data/      Client Retrofit, réponses JSON et implémentation du repository
-├── domain/    Modèles, validation des recherches et contrat du repository
-└── ui/        ViewModel, navigation et écrans Compose
-```
-
-Le ViewModel expose l’état des écrans avec StateFlow. Le repository exécute les appels réseau avec Flow sur `Dispatchers.IO`. La photo sélectionnée est conservée avec `SavedStateHandle` pour restaurer sa fiche.
-
-Le projet a été construit à partir de MovieRecap : son ancien code est encore présent dans les packages historiques, en dehors du parcours Mars Explorer.
-
-## Tests et compilation
-
-Depuis la racine du projet, sous Windows :
-
-```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
-```
-
-Sur macOS ou Linux :
-
-```bash
-./gradlew :app:testDebugUnitTest :app:assembleDebug
-```
-
-Les tests couvrent notamment la validation des sols et des dates, le décodage des réponses NASA et les paramètres des requêtes.
-
-## En cas de problème réseau
-
-Si le chargement échoue, vérifiez la connexion Internet de l’appareil. Sur un émulateur, un problème DNS peut empêcher la résolution de `mars.nasa.gov` même si le site fonctionne sur le PC. Consultez la [configuration DNS de l’émulateur Android](https://developer.android.com/studio/run/emulator-networking-dns).
-
-Les images et leurs métadonnées proviennent de la **NASA / JPL-Caltech** ; le crédit propre à chaque photo est affiché sur sa fiche lorsqu’il est fourni.
+   git clone [https://github.com/johannvig/NASA-Mars-Rover-Explorer.git](https://github.com/johannvig/NASA-Mars-Rover-Explorer.git)
