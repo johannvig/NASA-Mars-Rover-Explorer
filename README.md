@@ -2,6 +2,11 @@
 
 Application Android permettant d’explorer les photographies brutes de Mars publiées par la NASA. Choisissez une mission et un jour, parcourez les résultats, puis ouvrez une photo pour consulter ses informations.
 
+
+<img width="366" height="752" alt="Capture d&#39;écran 2026-11-26 161934" src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" />
+<img width="366" height="752" alt="Capture d&#39;écran 2026-11-26 161934" src="https://github.com/user-attachments/assets/d9dee220-3452-47ff-8207-671d3a08e8ef" />
+
+
 ## Fonctionnalités
 
 - Recherche par mission : **Curiosity** ou **InSight**.
