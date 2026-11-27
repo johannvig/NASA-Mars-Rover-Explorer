@@ -4,7 +4,8 @@ Application Android permettant d’explorer les photographies brutes de Mars pub
 
 
 <img width="366" height="752" alt="Capture d&#39;écran 2026-11-26 161934" src="https://github.com/user-attachments/assets/0031b3c0-ca41-4a04-b84d-811f83e8874e" />
-<img width="366" height="752" alt="Capture d&#39;écran 2026-11-26 161934" src="https://github.com/user-attachments/assets/d9dee220-3452-47ff-8207-671d3a08e8ef" />
+<img width="342" height="737" alt="Capture d&#39;écran 2026-11-27 102336" src="https://github.com/user-attachments/assets/c0a279ab-866f-4b6e-ad3b-5a81a7458296" />
+<img width="347" height="738" alt="Capture d&#39;écran 2026-11-27 102361" src="https://github.com/user-attachments/assets/b172ca7b-2603-4ecc-9b41-95a098b59ab3" />
 
 
 ## Fonctionnalités
